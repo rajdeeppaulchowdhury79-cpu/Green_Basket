@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<!-- Single Page Header start -->
+<div class="container-fluid page-header py-5">
+    <h1 class="text-center text-white display-6">Contact</h1>
+    <ol class="breadcrumb justify-content-center mb-0">
+        <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+        <li class="breadcrumb-item active text-white"><a href="{% url 'contact' %}">Contact</a></li>
+    </ol>
+</div>
+<!-- Single Page Header End -->
+
+<!-- Contact Start -->
+<div class="container-fluid contact page-content-bg py-5">
+    <div class="container py-5">
+        <div class="p-5 contact-panel rounded">
+            <div class="row g-4">
+                <div class="col-12">
+                    <div class="text-center mx-auto" style="max-width: 700px;">
+                        <h1 class="text-primary">Get in touch</h1>
+                        <p class="mb-4">We'd love to hear from you. Send us a message or visit us in Kolkata.</p>
+                    </div>
+                </div>
+                <div class="col-lg-12">
+                    <div class="contact-map h-100 rounded">
+                        <div class="contact-map-loader d-flex align-items-center justify-content-center"
+                            role="status" aria-label="Loading map">
+                            <div class="spinner-grow text-primary" aria-hidden="true"></div>
+                        </div>
+                        <iframe class="rounded w-100"
+                            style="height: 400px;"
+                            src="https://maps.google.com/maps?q=Sector%20V%2C%20Salt%20Lake%2C%20Kolkata&t=&z=14&ie=UTF8&iwloc=&output=embed"
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"
+                            onload="this.parentElement.querySelector('.contact-map-loader').remove()"
+                            title="Map showing Sector V, Kolkata"></iframe>
+                    </div>
+                </div>
+                <div class="col-lg-7">
+                    <form method="post">
+                        {% csrf_token %}
+                        {{ form.non_field_errors }}
+                        {{ form.name }}
+                        {{ form.name.errors }}
+                        {{ form.email }}
+                        {{ form.email.errors }}
+                        {{ form.message }}
+                        {{ form.message.errors }}
+                        <button class="w-100 btn form-control border-secondary py-3 contact-submit text-primary" type="submit"{% if submitted %} disabled{% endif %}>{% if submitted %}Submitted{% else %}Submit{% endif %}</button>
+                    </form>
+                </div>
+                <div class="col-lg-5">
+                    <div class="d-flex p-4 rounded mb-4 contact-detail">
+                        <i class="fas fa-map-marker-alt fa-2x text-primary me-4"></i>
+                        <div>
+                            <h4>Address</h4>
+                            <p class="mb-2">Sector V, Salt Lake, Kolkata, West Bengal, India</p>
+                        </div>
+                    </div>
+                    <div class="d-flex p-4 rounded mb-4 contact-detail">
+                        <i class="fas fa-envelope fa-2x text-primary me-4"></i>
+                        <div>
+                            <h4>Mail Us</h4>
+                            <p class="mb-2">info@example.com</p>
+                        </div>
+                    </div>
+                    <div class="d-flex p-4 rounded contact-detail">
+                        <i class="fa fa-phone-alt fa-2x text-primary me-4"></i>
+                        <div>
+                            <h4>Telephone</h4>
+                            <p class="mb-2">(+012) 3456 7890</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Contact End -->
+{% endblock content %}

@@ -1,0 +1,230 @@
+{% load crispy_forms_tags static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Raleway:wght@600;800&display=swap" rel="stylesheet">
+    <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
+    <style>
+        html,
+        body {
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .signup-page {
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            background: #f8f9f2;
+            color: #45595d;
+            font-family: "Open Sans", sans-serif;
+        }
+
+        .signup-shell {
+            display: grid;
+            grid-template-columns: minmax(0, 1.05fr) minmax(420px, .95fr);
+            height: 100vh;
+        }
+
+        .signup-visual {
+            position: relative;
+            display: flex;
+            align-items: flex-end;
+            min-height: 0;
+            overflow: hidden;
+            background: var(--bs-primary);
+        }
+
+        .signup-visual::after {
+            position: absolute;
+            inset: 0;
+            content: "";
+            background: linear-gradient(180deg, rgba(16, 43, 33, .05) 20%, rgba(16, 43, 33, .78) 100%);
+        }
+
+        .signup-visual img {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .signup-visual-copy {
+            position: relative;
+            z-index: 1;
+            max-width: 560px;
+            padding: 12% 12% 13%;
+            color: var(--bs-white);
+        }
+
+        .signup-kicker {
+            display: inline-block;
+            margin-bottom: 14px;
+            font-size: .78rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .signup-visual h1 {
+            margin-bottom: 16px;
+            color: #fff;
+            font-family: "Raleway", sans-serif;
+            font-size: clamp(2.3rem, 4vw, 4.2rem);
+            font-weight: 800;
+            line-height: 1.08;
+        }
+
+        .signup-visual p {
+            max-width: 420px;
+            margin: 0;
+            font-size: 1.05rem;
+        }
+
+        .signup-panel {
+            display: flex;
+            align-items: center;
+            min-height: 0;
+            padding: 24px clamp(28px, 7vw, 108px);
+            overflow: hidden;
+            background: var(--bs-white);
+        }
+
+        .signup-form-wrap {
+            width: 100%;
+            max-width: 620px;
+            margin: 0 auto;
+        }
+
+        .signup-form-wrap h2 {
+            margin-bottom: 6px;
+            font-family: "Raleway", sans-serif;
+            font-size: clamp(1.8rem, 3vw, 2.5rem);
+            font-weight: 800;
+        }
+
+        .signup-intro {
+            margin-bottom: 14px;
+            color: #728083;
+        }
+
+        .signup-form {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            column-gap: 18px;
+            row-gap: 10px;
+        }
+
+        .signup-form .mb-3 {
+            margin-bottom: 0 !important;
+        }
+
+        .signup-form .form-label {
+            margin-bottom: 4px;
+            color: #45595d;
+            font-weight: 600;
+        }
+
+        .signup-form .form-control {
+            min-height: 40px;
+            padding: 7px 14px;
+            border: 1px solid #e3e8d8;
+            border-radius: 12px;
+            background: #fbfcf8;
+        }
+
+        .signup-form .form-text,
+        .signup-form .invalid-feedback {
+            margin-top: 3px;
+            font-size: .68rem;
+            line-height: 1.2;
+        }
+
+        .signup-form .form-control:focus {
+            border-color: var(--bs-secondary);
+            box-shadow: 0 0 0 .2rem rgba(255, 181, 36, .2);
+            background: var(--bs-white);
+        }
+
+        .signup-form .btn-primary {
+            grid-column: 1 / -1;
+            margin-top: 4px;
+            border: 0;
+            box-shadow: 0 10px 20px rgba(129, 196, 8, .2);
+        }
+
+        .signup-login {
+            margin: 20px 0 0;
+            color: #728083;
+            text-align: center;
+        }
+
+        .signup-login a {
+            text-decoration: none;
+        }
+
+        @media (max-width: 850px) {
+            .signup-shell {
+                grid-template-columns: 1fr;
+            }
+
+            .signup-visual {
+                display: none;
+            }
+
+            .signup-panel {
+                height: 100vh;
+                padding: 18px 24px;
+            }
+
+            .signup-form-wrap {
+                max-width: 560px;
+            }
+
+            .signup-form {
+                grid-template-columns: 1fr;
+                row-gap: 7px;
+            }
+
+            .signup-login {
+                margin-top: 10px;
+            }
+        }
+    </style>
+    <title>Sign up</title>
+</head>
+<body class="signup-page">
+    <main class="signup-shell">
+        <section class="signup-visual" aria-label="Fresh organic fruits">
+            <img src="{% static 'img/hero-img-1.png' %}" alt="Fresh organic fruits">
+            <div class="signup-visual-copy">
+                <span class="signup-kicker">Fresh from the garden</span>
+                <h1>Good food starts with good choices.</h1>
+                <p>Join GreenBasket and bring nature's goodness to your table.</p>
+            </div>
+        </section>
+
+        <section class="signup-panel">
+            <div class="signup-form-wrap">
+                <span class="signup-kicker text-secondary">Welcome to GreenBasket</span>
+                <h2 class="text-primary">Create your account</h2>
+                <p class="signup-intro">Save your favorites and make every order a little easier.</p>
+
+                <form action="" method="post" class="signup-form">
+                    {% csrf_token %}
+                    {{ form|crispy }}
+                    <button type="submit" class="btn btn-primary rounded-pill w-100 py-3">Sign Up</button>
+                </form>
+
+                <p class="signup-login">Already have an account?
+                    <a href="{% url 'login' %}" class="text-primary fw-semibold">Login here</a>
+                </p>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

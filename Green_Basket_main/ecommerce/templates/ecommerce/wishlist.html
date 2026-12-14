@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container-fluid page-header py-5">
+    <h1 class="text-center text-white display-6">Wishlist</h1>
+    <ol class="breadcrumb justify-content-center mb-0">
+        <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+        <li class="breadcrumb-item active text-white"><a href="{% url 'wish_list' %}">Wishlist</a></li>
+    </ol>
+</div>
+
+<div class="container-fluid hero-header page-content-bg py-5">
+    <div class="container">
+        {% if wishlist_items %}
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th scope="col">Product</th>
+                        <th scope="col">Name</th>
+                        <th scope="col">Price</th>
+                        <th scope="col">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in wishlist_items %}
+                    <tr class="align-middle">
+                        <td>
+                            <a href="{% url 'shop_detail_product' item.product.slug %}">
+                                <img src="{{ item.product.image.url }}" class="img-fluid rounded-circle" style="width: 80px; height: 80px; object-fit: cover;" alt="{{ item.product.name }}">
+                            </a>
+                        </td>
+                        <td>{{ item.product.name }}</td>
+                        <td>Rs. {{ item.product.price }}</td>
+                        <td>
+                            <form method="post" action="{% url 'remove_wishlist_item' item.id %}">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-md rounded-circle remove-item-btn" aria-label="Remove {{ item.product.name }} from wishlist">
+                                    <i class="fa fa-times text-danger" aria-hidden="true"></i>
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p>Your wishlist is empty.</p>
+        <a href="{% url 'shop' %}" class="btn btn-primary rounded-pill px-4 py-2">Browse products</a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

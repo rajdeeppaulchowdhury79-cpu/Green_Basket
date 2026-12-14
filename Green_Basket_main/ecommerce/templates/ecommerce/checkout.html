@@ -1,0 +1,258 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container-fluid page-header py-5">
+    <h1 class="text-center text-white display-6">Checkout</h1>
+    <ol class="breadcrumb justify-content-center mb-0">
+        <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+        <li class="breadcrumb-item"><a href="{% url 'showcart' %}">Shop Cart</a></li>
+        <li class="breadcrumb-item active text-white"><a href="{% url 'checkout' %}">Checkout</a></li>
+    </ol>
+</div>
+
+<div class="container-fluid page-content-bg py-5">
+    <div class="container py-5">
+        <h2 class="mb-4">Billing details</h2>
+        <div id="checkout-errors" class="alert alert-danger{% if not form.errors %} d-none{% endif %}" role="alert" aria-live="assertive">
+            <strong>Please fill out the form correctly before choosing Cash on Delivery or Pay Online:</strong>
+            <ul id="checkout-error-list" class="mb-0 mt-2">
+                {% for error in form.non_field_errors %}
+                <li>{{ error }}</li>
+                {% endfor %}
+                {% for field in form %}
+                    {% for error in field.errors %}
+                    <li><a href="{% if field.name == 'state' %}#checkout-state-toggle{% else %}#{{ field.id_for_label }}{% endif %}">{{ field.label }}: {{ error }}</a></li>
+                    {% endfor %}
+                {% endfor %}
+            </ul>
+        </div>
+        <form id="checkout-form" class="profile-form" method="post" action="{% url 'checkout' %}" novalidate>
+            {% csrf_token %}
+            <div class="row g-5">
+                <div class="col-md-12 col-lg-6 checkout-billing-fields d-flex flex-column">
+                    {% for field in form %}
+                    <div class="form-item {% if field.name == 'order_notes' %}checkout-order-notes mt-auto{% else %}mb-3{% endif %}">
+                        {% if field.name == 'state' %}
+                        <label class="form-label" for="checkout-state-toggle">{{ field.label }}</label>
+                        <div class="dropdown profile-state-dropdown">
+                            <button class="btn btn-outline-primary dropdown-toggle profile-state-toggle" type="button" id="checkout-state-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                                {% if field.value %}
+                                {% for choice_value, choice_label in field.field.choices %}
+                                {% if choice_value == field.value %}{{ choice_label }}{% endif %}
+                                {% endfor %}
+                                {% else %}
+                                Choose a state
+                                {% endif %}
+                            </button>
+                            <div class="dropdown-menu" aria-labelledby="checkout-state-toggle">
+                                {% for choice_value, choice_label in field.field.choices %}
+                                <label class="dropdown-item profile-state-option checkout-state-option {% if choice_value == field.value %}active{% endif %}" for="checkout_state_{{ forloop.counter }}">
+                                    <input class="form-check-input" type="radio" name="{{ field.html_name }}" id="checkout_state_{{ forloop.counter }}" value="{{ choice_value }}" {% if choice_value == field.value %}checked{% endif %} {% if field.field.required %}required{% endif %}>
+                                    <span>{% if choice_value %}{{ choice_label }}{% else %}Select a state{% endif %}</span>
+                                </label>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        {% else %}
+                        <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        {{ field }}
+                        {% endif %}
+                        {% for error in field.errors %}
+                        <div class="text-danger small">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+                    {% endfor %}
+                </div>
+                <div class="col-md-12 col-lg-6 d-flex flex-column">
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Product</th>
+                                    <th scope="col">Name</th>
+                                    <th scope="col">Price</th>
+                                    <th scope="col">Quantity</th>
+                                    <th scope="col">Total</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for item in cart %}
+                                <tr>
+                                    <td>
+                                        {% if item.product.image %}
+                                        <img src="{{ item.product.image.url }}" class="img-fluid rounded-circle" style="width: 72px; height: 72px; object-fit: cover;" alt="{{ item.product.name }}">
+                                        {% endif %}
+                                    </td>
+                                    <td>{{ item.product.name }}</td>
+                                    <td>Rs. {{ item.product.price }}</td>
+                                    <td>{{ item.quantity }}</td>
+                                    <td>Rs. {{ item.total_price }}</td>
+                                </tr>
+                                {% empty %}
+                                <tr><td colspan="5">Your cart is empty.</td></tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="mt-auto">
+                        <div class="d-flex justify-content-between py-2 border-top">
+                            <span>Subtotal</span><span>Rs. {{ subtotal }}</span>
+                        </div>
+                        <div class="d-flex justify-content-between py-2">
+                            <span>Shipping</span><span>Flat rate: Rs. {{ shipping_cost }}</span>
+                        </div>
+                        <div class="d-flex justify-content-between py-2 border-top fw-bold">
+                            <span>Total</span><span>Rs. {{ total_amount }}</span>
+                        </div>
+                        <button type="submit" name="payment_method" value="cod" class="btn border-secondary py-3 px-4 text-uppercase w-100 text-primary mt-3">Cash On Delivery</button>
+                        <div id="payment-status" class="alert bg-light border border-secondary text-dark text-start d-none mt-3" role="alert" aria-live="polite"></div>
+                        {% if razorpay_order_id %}
+                        <button type="button" class="btn border-secondary py-3 px-4 text-uppercase w-100 text-primary mt-3" id="rzp-button1">Continue to Pay Online</button>
+                        {% else %}
+                        <button type="submit" name="payment_method" value="online" class="btn border-secondary py-3 px-4 text-uppercase w-100 text-primary mt-3">Pay Online</button>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    const checkoutForm = document.getElementById('checkout-form');
+    const checkoutErrors = document.getElementById('checkout-errors');
+    const checkoutErrorList = document.getElementById('checkout-error-list');
+
+    function validateCheckout() {
+        const invalidFields = Array.from(checkoutForm.elements).filter(function (field) {
+            return field.willValidate && !field.validity.valid;
+        });
+
+        if (invalidFields.length === 0) {
+            checkoutErrors.classList.add('d-none');
+            checkoutErrorList.replaceChildren();
+            return true;
+        }
+
+        checkoutErrorList.replaceChildren();
+        invalidFields.forEach(function (field) {
+            const label = checkoutForm.querySelector('label[for="' + field.id + '"]');
+            const item = document.createElement('li');
+            item.textContent = (label ? label.textContent.trim() + ': ' : '') + field.validationMessage;
+            checkoutErrorList.appendChild(item);
+        });
+
+        checkoutErrors.classList.remove('d-none');
+        checkoutErrors.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        invalidFields[0].focus();
+        return false;
+    }
+
+    checkoutForm.addEventListener('submit', function (event) {
+        if (!validateCheckout()) {
+            event.preventDefault();
+        }
+    });
+
+    const onlinePaymentButton = document.getElementById('rzp-button1');
+    if (onlinePaymentButton) {
+        onlinePaymentButton.addEventListener('click', function (event) {
+            if (!validateCheckout()) {
+                event.preventDefault();
+            }
+        });
+    }
+</script>
+<script>
+    const checkoutStateToggle = document.getElementById('checkout-state-toggle');
+    document.querySelectorAll('.checkout-state-option input[name="state"]').forEach(function (input) {
+        input.addEventListener('change', function () {
+            checkoutStateToggle.textContent = this.nextElementSibling.textContent.trim();
+        });
+    });
+</script>
+
+{% if razorpay_order_id %}
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+    const placeOrderButton = document.getElementById('rzp-button1');
+    const paymentStatus = document.getElementById('payment-status');
+
+    function showPaymentStatus(message) {
+        paymentStatus.textContent = message;
+        paymentStatus.classList.remove('d-none');
+        paymentStatus.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    placeOrderButton.addEventListener('click', function (event) {
+        event.preventDefault();
+        paymentStatus.classList.add('d-none');
+
+        if (typeof Razorpay === 'undefined') {
+            showPaymentStatus('The payment service is temporarily unavailable. Please try again in a moment.');
+            return;
+        }
+
+        let paymentFailed = false;
+        const options = {
+            key: "{{ razorpay_key_id }}",
+            amount: "{{ amount }}",
+            currency: "INR",
+            name: "Fruitables",
+            description: "Checkout payment",
+            order_id: "{{ razorpay_order_id }}",
+            modal: {
+                ondismiss: function () {
+                    if (!paymentFailed) {
+                        showPaymentStatus('Checkout was closed before we could confirm your payment. Check your payment status before trying again.');
+                    }
+                }
+            },
+            handler: function (response) {
+                fetch("{% url 'verify_payment' %}", {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        razorpay_order_id: response.razorpay_order_id,
+                        razorpay_payment_id: response.razorpay_payment_id,
+                        razorpay_signature: response.razorpay_signature
+                    })
+                })
+                .then(function (result) {
+                    if (!result.ok) {
+                        throw new Error('Payment verification could not be completed.');
+                    }
+                    return result.json();
+                })
+                .then(function (data) {
+                    if (data.status === "Payment verified successfully!") {
+                        const successUrl = new URL("{% url 'payment_success' %}", window.location.origin);
+                        successUrl.searchParams.set('order_id', response.razorpay_order_id);
+                        successUrl.searchParams.set('payment_id', response.razorpay_payment_id);
+                        window.location.href = successUrl.toString();
+                    } else {
+                        showPaymentStatus('We could not verify your payment. Please contact support before trying again.');
+                    }
+                })
+                .catch(function () {
+                    showPaymentStatus('We could not confirm your payment. Please contact support before trying again.');
+                });
+            },
+            theme: { color: "#81c408" }
+        };
+
+        try {
+            const razorpay = new Razorpay(options);
+            razorpay.on('payment.failed', function () {
+                paymentFailed = true;
+                showPaymentStatus('Payment failed. Your order has not been confirmed. Please try again or choose another payment method.');
+                razorpay.close();
+            });
+            razorpay.open();
+        } catch (error) {
+            showPaymentStatus('We could not start the payment. Please try again in a moment.');
+        }
+    });
+</script>
+{% endif %}
+{% endblock content %}
