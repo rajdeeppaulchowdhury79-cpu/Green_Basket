@@ -22,7 +22,7 @@ urlpatterns = [
     path('profile/', views.profile, name='profile'),
     path('verify-payment/', views.verify_payment, name='verify_payment'),
     path('payment-success/', views.payment_success, name='payment_success'),
-    path('orders', views.order, name='orders'),
+    path('orders', views.order, name='orders'), 
     path('chatbot-reply/', views.chatbot_reply, name='chatbot_reply'),
 
 ]
