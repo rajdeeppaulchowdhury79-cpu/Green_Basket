@@ -24,3 +24,8 @@ Django e-commerce project with accounts, storefront, checkout/orders, Razorpay i
 
 6. Start the development server:
    python manage.py runserver
+
+
+## Live Demo
+**[Visit GreenBasket Live](https://green-basket-d8lk.onrender.com)**  
+*(Hosted on Render free tier — the first load may take ~50 seconds if the server is waking up from sleep.)*
