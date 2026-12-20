@@ -1,0 +1,446 @@
+
+{% extends '../base.html' %}
+{% load static %}
+
+
+{% block content %}
+        <!-- Modal Search Start -->
+        <div class="modal fade" id="searchModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-fullscreen">
+                <div class="modal-content rounded-0">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="exampleModalLabel">Search by keyword</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body d-flex align-items-center">
+                        <div class="input-group w-75 mx-auto d-flex">
+                            <input type="search" class="form-control p-3" placeholder="keywords" aria-describedby="search-icon-1">
+                            <span id="search-icon-1" class="input-group-text p-3"><i class="fa fa-search"></i></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Modal Search End -->
+
+
+        <!-- Hero Start -->
+        <div class="container-fluid py-5 mb-5 hero-header">
+            <div class="container py-5">
+                <div class="row g-5 align-items-center">
+                    <div class="col-md-12 col-lg-7">
+                        <h4 class="mb-3 text-secondary">100% Organic Foods</h4>
+                        <h1 class="mb-5 display-3 text-primary">Organic Veggies & Fruits Foods</h1>
+                        <form action="{% url 'shop' %}" method="get" class="position-relative mx-auto">
+                            <input class="form-control border-2 border-secondary w-75 py-3 px-4 rounded-pill" type="search" name="query" placeholder="Search products" aria-label="Search products">
+                            <button type="submit" class="btn btn-primary border-2 border-secondary py-3 px-4 position-absolute rounded-pill text-white h-100" style="top: 0; right: 25%;">Search</button>
+                        </form>
+                    </div>
+                    <div class="col-md-12 col-lg-5">
+                        <div id="carouselId" class="carousel slide position-relative" data-bs-ride="carousel">
+                            <div class="carousel-inner" role="listbox">
+                                <div class="carousel-item active rounded">
+                                    <a href="{% url 'shop' %}?category=fruits" class="carousel-image-link" aria-label="Shop fruits">
+                                        <img src="{% static 'img/hero-img-1.png' %}" class="img-fluid w-100 h-100 bg-secondary rounded" alt="Fruits">
+                                    </a>
+                                    <a href="{% url 'shop' %}?category=fruits" class="btn px-4 py-2 text-white rounded">Fruits</a>
+                                </div>
+                                <div class="carousel-item rounded">
+                                    <a href="{% url 'shop' %}?category=vegetables" class="carousel-image-link" aria-label="Shop vegetables">
+                                        <img src="{% static 'img/hero-img-2.jpg' %}" class="img-fluid w-100 h-100 rounded" alt="Vegetables">
+                                    </a>
+                                    <a href="{% url 'shop' %}?category=vegetables" class="btn px-4 py-2 text-white rounded">Vegetables</a>
+                                </div>
+                            </div>
+                            <button class="carousel-control-prev" type="button" data-bs-target="#carouselId" data-bs-slide="prev">
+                                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                <span class="visually-hidden">Previous</span>
+                            </button>
+                            <button class="carousel-control-next" type="button" data-bs-target="#carouselId" data-bs-slide="next">
+                                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                <span class="visually-hidden">Next</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Hero End -->
+
+
+        <!-- Featurs Section Start -->
+        <div class="container-fluid featurs py-5">
+            <div class="container py-5">
+                <div class="row g-4">
+                    <div class="col-md-6 col-lg-3">
+                        <div class="featurs-item text-center rounded bg-light p-4">
+                            <div class="featurs-icon btn-square rounded-circle bg-secondary mb-5 mx-auto">
+                                <i class="fas fa-car-side fa-3x text-white"></i>
+                            </div>
+                            <div class="featurs-content text-center">
+                                <h5>Free Shipping</h5>
+                                <p class="mb-0">Free on order over Rs. 300</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="featurs-item text-center rounded bg-light p-4">
+                            <div class="featurs-icon btn-square rounded-circle bg-secondary mb-5 mx-auto">
+                                <i class="fas fa-user-shield fa-3x text-white"></i>
+                            </div>
+                            <div class="featurs-content text-center">
+                                <h5>Security Payment</h5>
+                                <p class="mb-0">100% security payment</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="featurs-item text-center rounded bg-light p-4">
+                            <div class="featurs-icon btn-square rounded-circle bg-secondary mb-5 mx-auto">
+                                <i class="fas fa-exchange-alt fa-3x text-white"></i>
+                            </div>
+                            <div class="featurs-content text-center">
+                                <h5>30 Day Return</h5>
+                                <p class="mb-0">30 day money guarantee</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="featurs-item text-center rounded bg-light p-4">
+                            <div class="featurs-icon btn-square rounded-circle bg-secondary mb-5 mx-auto">
+                                <i class="fa fa-phone-alt fa-3x text-white"></i>
+                            </div>
+                            <div class="featurs-content text-center">
+                                <h5>24/7 Support</h5>
+                                <p class="mb-0">Support every time fast</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Featurs Section End -->
+
+
+        <!-- Fruits Shop Start-->
+        <div class="container-fluid fruite py-5 home-product-cards">
+            <div class="container py-5">
+                <div class="tab-class text-center">
+                    <div class="row g-4 align-items-center mb-5">
+                        <div class="col-lg-4 text-start">
+                            <h1>Our Organic Products</h1>
+                        </div>
+                        <div class="col-lg-8 text-end">
+                            <ul class="nav nav-pills d-inline-flex text-center mb-0">
+                                {% for tab in product_tabs %}
+                                <li class="nav-item">
+                                    <a class="d-flex m-2 py-2 bg-light rounded-pill {% if tab.active %}active{% endif %}" href="{% url 'home' %}{% if tab.category %}?category={{ tab.category }}{% endif %}" {% if tab.active %}aria-current="page"{% endif %}>
+                                        <span class="text-dark" style="width: 130px;">{{ tab.label }}</span>
+                                    </a>
+                                </li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="row g-4 justify-content-center">
+                        {% for product in home_products %}
+                        <div class="col-md-6 col-lg-4 col-xl-3">
+                            <div class="rounded position-relative fruite-item h-100">
+                                <div class="fruite-img">
+                                    <a href="{% url 'shop_detail_product' product.slug %}">
+                                        <img src="{{ product.image.url }}" class="img-fluid w-100 rounded-top" alt="{{ product.name }}">
+                                    </a>
+                                </div>
+                                <div class="text-white bg-secondary px-3 py-1 rounded position-absolute" style="top: 10px; left: 10px;">{{ product.get_category_display }}</div>
+                                <div class="p-4 border border-secondary border-top-0 rounded-bottom product-card-body">
+                                    <div class="product-text">
+                                        <h4 class="product-title">{{ product.name }}</h4>
+                                        <p class="product-description">{{ product.description }}</p>
+                                    </div>
+                                    <div class="product-meta">
+                                        <p class="text-dark fs-5 fw-bold mb-0 product-price">Rs. {{ product.price }}{% if product.min_weight %} / {{ product.min_weight|floatformat:"-2" }} {{ product.get_min_weight_unit_display }}{% endif %}</p>
+                                        <div class="product-actions">
+                                            {% if product.id in cart_product_ids %}
+                                            <a href="{% url 'showcart' %}" class="product-action-button btn border border-secondary rounded-pill px-3 text-primary">
+                                                <i class="fa fa-shopping-bag me-2 text-primary"></i>Go to cart
+                                            </a>
+                                            {% else %}
+                                            <form method="post" action="{% url 'add_product_to_cart' product.id %}" class="add-to-cart-form">
+                                                {% csrf_token %}
+                                                <input type="hidden" name="return_url" value="{{ request.get_full_path }}">
+                                                <button type="submit" class="product-action-button btn border border-secondary rounded-pill px-3 text-primary">
+                                                    <i class="fa fa-shopping-bag me-2 text-primary"></i>Add to cart
+                                                </button>
+                                            </form>
+                                            {% endif %}
+                                            <button
+                                                type="button"
+                                                data-product-id="{{ product.id }}"
+                                                data-product-name="{{ product.name }}"
+                                                data-wishlist-url="{% url 'wish_list' %}"
+                                                aria-label="{% if product.id in wishlist_product_ids %}Remove {{ product.name }} from wishlist{% else %}Add {{ product.name }} to wishlist{% endif %}"
+                                                aria-pressed="{% if product.id in wishlist_product_ids %}true{% else %}false{% endif %}"
+                                                class="wish_list product-action-button btn border border-secondary rounded-pill px-3 {% if product.id in wishlist_product_ids %}text-danger{% else %}text-muted{% endif %} bg-light">
+                                                <i class="fa fa-heart me-2 {% if product.id in wishlist_product_ids %}text-danger{% else %}text-muted{% endif %}"></i><span class="wishlist-label">{% if product.id in wishlist_product_ids %}Wishlisted{% else %}Wishlist{% endif %}</span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {% empty %}
+                        <div class="col-12">
+                            <p class="mb-0">Sorry, no products found.</p>
+                        </div>
+                        {% endfor %}
+                        {% if has_more_products %}
+                        <div class="col-12 d-flex justify-content-center mt-4">
+                            <a href="{% url 'shop' %}{% if active_category %}?category={{ active_category }}{% endif %}" class="btn featured-view-more px-4 py-3 rounded-pill">View More</a>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Fruits Shop End-->
+
+
+        <!-- Featurs Start -->
+        <div class="container-fluid service py-5">
+            <div class="container py-5">
+                <div class="row g-4 justify-content-center">
+                    <div class="col-md-6 col-lg-4">
+                        <a href="{% url 'shop' %}?category=fruits" aria-label="Shop fruit offers">
+                            <div class="service-item bg-secondary rounded border border-secondary">
+                                <img src="{% static 'img/featur-1.jpg' %}" class="img-fluid rounded-top w-100" alt="Fresh fruits">
+                                <div class="px-4 rounded-bottom">
+                                    <div class="service-content bg-primary text-center p-4 rounded">
+                                        <h5 class="text-white">Fresh Fruits</h5>
+                                        <h3 class="mb-0">20% OFF</h3>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <a href="{% url 'shop' %}?category=fruits" aria-label="Shop fruit offers">
+                            <div class="service-item bg-dark rounded border border-dark">
+                                <img src="{% static 'img/featur-2.jpg' %}" class="img-fluid rounded-top w-100" alt="Tasty fruits">
+                                <div class="px-4 rounded-bottom">
+                                    <div class="service-content bg-light text-center p-4 rounded">
+                                        <h5 class="text-primary">Tasty Fruits</h5>
+                                        <h3 class="mb-0">Free delivery</h3>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <a href="{% url 'shop' %}?category=vegetables" aria-label="Shop vegetable offers">
+                            <div class="service-item bg-primary rounded border border-primary">
+                                <img src="{% static 'img/featur-3.jpg' %}" class="img-fluid rounded-top w-100" alt="Exotic vegetables">
+                                <div class="px-4 rounded-bottom">
+                                    <div class="service-content bg-secondary text-center p-4 rounded">
+                                        <h5 class="text-white">Exotic Vegetables</h5>
+                                        <h3 class="mb-0">Discount Rs. 30</h3>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Featurs End -->
+
+
+        <!-- Vegetables Shop Start-->
+        <div class="container-fluid vegetables fruite py-5 home-product-cards">
+            <div class="container py-5">
+                <div class="mb-4">
+                    <h1 class="mb-0">Fresh Organic Vegetables</h1>
+                </div>
+                {% if vegetable_products %}
+                <div class="owl-carousel owl-theme vegetable-carousel">
+                    {% for product in vegetable_products %}
+                    <div class="rounded position-relative fruite-item h-100">
+                        <div class="fruite-img">
+                            <a href="{% url 'shop_detail_product' product.slug %}">
+                                <img src="{{ product.image.url }}" class="img-fluid w-100 rounded-top" alt="{{ product.name }}">
+                            </a>
+                        </div>
+                        <div class="text-white bg-secondary px-3 py-1 rounded position-absolute" style="top: 10px; left: 10px;">{{ product.get_category_display }}</div>
+                        <div class="p-4 border border-secondary border-top-0 rounded-bottom product-card-body">
+                            <div class="product-text">
+                                <h4 class="product-title">{{ product.name }}</h4>
+                                <p class="product-description">{{ product.description }}</p>
+                            </div>
+                            <div class="product-meta">
+                                <p class="text-dark fs-5 fw-bold mb-0 product-price">Rs. {{ product.price }}{% if product.min_weight %} / {{ product.min_weight|floatformat:"-2" }} {{ product.get_min_weight_unit_display }}{% endif %}</p>
+                                <div class="product-actions">
+                                    {% if product.id in cart_product_ids %}
+                                    <a href="{% url 'showcart' %}" class="product-action-button btn border border-secondary rounded-pill px-3 text-primary">
+                                        <i class="fa fa-shopping-bag me-2 text-primary"></i>Go to cart
+                                    </a>
+                                    {% else %}
+                                    <form method="post" action="{% url 'add_product_to_cart' product.id %}" class="add-to-cart-form">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="return_url" value="{{ request.get_full_path }}">
+                                        <button type="submit" class="product-action-button btn border border-secondary rounded-pill px-3 text-primary">
+                                            <i class="fa fa-shopping-bag me-2 text-primary"></i>Add to cart
+                                        </button>
+                                    </form>
+                                    {% endif %}
+                                    <button
+                                        type="button"
+                                        data-product-id="{{ product.id }}"
+                                        data-product-name="{{ product.name }}"
+                                        data-wishlist-url="{% url 'wish_list' %}"
+                                        aria-label="{% if product.id in wishlist_product_ids %}Remove {{ product.name }} from wishlist{% else %}Add {{ product.name }} to wishlist{% endif %}"
+                                        aria-pressed="{% if product.id in wishlist_product_ids %}true{% else %}false{% endif %}"
+                                        class="wish_list product-action-button btn border border-secondary rounded-pill px-3 {% if product.id in wishlist_product_ids %}text-danger{% else %}text-muted{% endif %} bg-light">
+                                        <i class="fa fa-heart me-2 {% if product.id in wishlist_product_ids %}text-danger{% else %}text-muted{% endif %}"></i><span class="wishlist-label">{% if product.id in wishlist_product_ids %}Wishlisted{% else %}Wishlist{% endif %}</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <p class="mb-0">No vegetables are available right now.</p>
+                {% endif %}
+            </div>
+        </div>
+        <!-- Vegetables Shop End -->
+
+
+        <!-- Banner Section Start-->
+        <div class="container-fluid banner bg-secondary my-5">
+            <div class="container py-5">
+                <div class="row g-4 align-items-center">
+                    <div class="col-lg-6">
+                        <div class="py-4">
+                            <h1 class="display-3 text-white">Fresh Exotic Fruits</h1>
+                            <p class="fw-normal display-3 text-dark mb-4">in Our Store</p>
+                            <p class="mb-4 text-dark">Handpicked directly from trusted orchards, our fresh exotic fruits bring you pure natural sweetness, essential nutrients, and farm-to-table freshness in every bite.</p>
+                            <a href="{% url 'shop' %}?category=fruits" class="banner-btn btn border-2 border-white rounded-pill text-dark py-3 px-5">BUY</a>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="position-relative">
+                            <img src="{% static 'img/baner-1.png' %}" class="img-fluid w-100 rounded" alt="">
+                            <div class="d-flex align-items-center justify-content-center bg-white rounded-circle position-absolute" style="width: 140px; height: 140px; top: 0; left: 0;">
+                                <h1 style="font-size: 100px;">1</h1>
+                                <div class="d-flex flex-column">
+                                    <span class="h2 mb-0">Rs. 50</span>
+                                    <span class="h4 text-muted mb-0">kg</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Banner Section End -->
+
+
+        <!-- Bestsaler Product Start -->
+        <div class="container-fluid py-5">
+            <div class="container py-5">
+                <div class="text-center mx-auto mb-5" style="max-width: 700px;">
+                    <h1 class="display-4">Bestseller Products</h1>
+                    <p>Shop our most popular produce, carefully selected for unbeatable taste and premium quality.</p>
+                </div>
+                <div class="row g-4 justify-content-center">
+                    {% for product in featured_products %}
+                    <div class="col-lg-6 col-xl-4">
+                        <div class="p-4 rounded bg-light h-100 bestseller-card">
+                            <div class="row align-items-center">
+                                <div class="col-6">
+                                    <a href="{% url 'shop_detail_product' product.slug %}">
+                                        <img src="{{ product.image.url }}" class="img-fluid rounded-circle w-100" alt="{{ product.name }}">
+                                    </a>
+                                </div>
+                                <div class="col-6">
+                                    <a href="{% url 'shop_detail_product' product.slug %}" class="h5">{{ product.name }}</a>
+                                    <div class="d-flex my-3" aria-label="{{ product.rating }} out of 5 stars">
+                                        {% for star in rating_range %}
+                                        <i class="fas fa-star{% if star <= product.rating %} text-primary{% endif %}" aria-hidden="true"></i>
+                                        {% endfor %}
+                                    </div>
+                                    <h4 class="mb-3">Rs. {{ product.price }}</h4>
+                                    {% if user.is_authenticated and product.id in cart_product_ids %}
+                                    <a href="{% url 'showcart' %}" class="btn border border-secondary rounded-pill px-3 text-primary">
+                                        <i class="fa fa-shopping-bag me-2 text-primary"></i>Go to cart
+                                    </a>
+                                    {% elif user.is_authenticated %}
+                                    <form method="post" action="{% url 'add_product_to_cart' product.id %}">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="quantity" value="1">
+                                        <input type="hidden" name="return_url" value="{% url 'home' %}">
+                                        <button type="submit" class="btn border border-secondary rounded-pill px-3 text-primary">
+                                            <i class="fa fa-shopping-bag me-2 text-primary"></i>Add to cart
+                                        </button>
+                                    </form>
+                                    {% else %}
+                                    <a href="{% url 'login' %}?next={% url 'home' %}" class="btn border border-secondary rounded-pill px-3 text-primary">
+                                        <i class="fa fa-shopping-bag me-2 text-primary"></i>Sign in to add
+                                    </a>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% empty %}
+                    <div class="col-12 text-center">
+                        <p class="mb-0">Featured products will appear here soon.</p>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        <!-- Bestsaler Product End -->
+
+
+        <!-- Fact Start -->
+        <div class="container-fluid py-5">
+            <div class="container">
+                <div class="bg-light p-5 rounded">
+                    <div class="row g-4 justify-content-center">
+                        <div class="col-md-6 col-lg-6 col-xl-3">
+                            <div class="counter bg-white rounded p-5">
+                                <i class="fa fa-users text-secondary"></i>
+                                <h4>satisfied customers</h4>
+                                <h1>1963</h1>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-6 col-xl-3">
+                            <div class="counter bg-white rounded p-5">
+                                <i class="fa fa-users text-secondary"></i>
+                                <h4>quality of service</h4>
+                                <h1>99%</h1>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-6 col-xl-3">
+                            <div class="counter bg-white rounded p-5">
+                                <i class="fa fa-users text-secondary"></i>
+                                <h4>quality certificates</h4>
+                                <h1>33</h1>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-6 col-xl-3">
+                            <div class="counter bg-white rounded p-5">
+                                <i class="fa fa-users text-secondary"></i>
+                                <h4>Available Products</h4>
+                                <h1>789</h1>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Fact Start -->
+
+
+{% endblock %}

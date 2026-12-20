@@ -1,0 +1,118 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Order History{% endblock title %}
+
+{% block content %}
+<!-- Single Page Header start -->
+<div class="container-fluid page-header py-5">
+    <div class="container text-center py-5">
+        <h1 class="text-white display-3">Order History</h1>
+        <ol class="breadcrumb justify-content-center mb-0">
+            <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+            <li class="breadcrumb-item active text-white"><a href="{% url 'orders' %}">Orders</a></li>
+        </ol>
+    </div>
+</div>
+<!-- Single Page Header End -->
+
+<!-- Orders Start -->
+<div class="container-fluid page-content-bg py-5">
+    <div class="container py-5">
+        <div class="row g-4">
+            <aside class="col-lg-3 col-md-4">
+                <div class="border rounded p-4">
+                    <h4 class="text-capitalize mb-4">{{ request.user }}</h4>
+                    <a href="{% url 'orders' %}" class="btn btn-primary w-100">
+                        <i class="fas fa-box me-2"></i>My Orders
+                    </a>
+                </div>
+            </aside>
+
+            <section class="col-lg-9 col-md-8">
+                <h2 class="mb-4">Your Orders</h2>
+                {% for order in order_placed %}
+                <article class="card border shadow-sm mb-4{% if order.status == 'Delivered' %} order-delivered{% endif %}">
+                    <div class="card-body p-4">
+                        <div class="row align-items-center g-3">
+                            <div class="col-sm-3 col-lg-2 text-center">
+                                {% if order.product.image %}
+                                <a href="{% url 'shop_detail_product' order.product.slug %}">
+                                    <img src="{{ order.product.image.url }}"
+                                         class="img-fluid rounded"
+                                         style="width: 100px; height: 100px; object-fit: cover;"
+                                         alt="{{ order.product.name }}">
+                                </a>
+                                {% else %}
+                                <div class="bg-light rounded d-flex align-items-center justify-content-center mx-auto"
+                                     style="width: 100px; height: 100px;"
+                                     aria-label="No product image available">
+                                    <i class="fas fa-leaf text-primary fa-2x" aria-hidden="true"></i>
+                                </div>
+                                {% endif %}
+                            </div>
+
+                            <div class="col-sm-5 col-lg-6">
+                                <h5 class="mb-2">{{ order.product.name }}</h5>
+                                <p class="mb-1">Quantity: {{ order.quantity }}</p>
+                                <p class="text-muted mb-0">
+                                    Unit price: Rs. {{ order.product.price }}
+                                </p>
+                                <p class="mb-1">Payment: {{ order.payment.get_payment_method_display }}</p>
+                                <p class="mb-1">Order ID: #{{ order.id }}</p>
+                                {% if order.payment.razorpay_order_id %}
+                                    <p class="mb-1 text-muted small">Ref ID: {{ order.payment.razorpay_order_id }}</p>
+                                {% endif %}
+                                <small class="text-muted">
+                                    Ordered {{ order.ordered_date|date:"M d, Y" }}
+                                </small>
+                                {% if order.status == 'Delivered' and order.delivered_date %}
+                                <p class="order-delivered-date mb-0">Delivered {{ order.delivered_date|date:"M d, Y" }}</p>
+                                {% endif %}
+                                <p class="mb-1">Total: Rs. {{ order.total_cost }}</p>
+                            </div>
+
+                            <div class="col-sm-4">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <span class="fw-bold">Status</span>
+                                    <span class="badge
+                                        {% if order.status == 'Delivered' %}order-delivered-badge
+                                        {% elif order.status == 'Cancel' %}bg-danger
+                                        {% elif order.status == 'On The Way' %}bg-warning text-dark
+                                        {% else %}bg-primary{% endif %}">
+                                        {{ order.status }}
+                                    </span>
+                                </div>
+                                <div class="progress" role="progressbar"
+                                     aria-label="Order status: {{ order.status }}"
+                                     aria-valuemin="0" aria-valuemax="100"
+                                     aria-valuenow="{% if order.status == 'Accepted' %}20{% elif order.status == 'Packed' %}40{% elif order.status == 'On The Way' %}70{% elif order.status == 'Delivered' or order.status == 'Cancel' %}100{% else %}0{% endif %}"
+                                     style="height: 8px;">
+                                    <div class="progress-bar
+                                        {% if order.status == 'Packed' %}bg-info
+                                        {% elif order.status == 'On The Way' %}bg-warning
+                                        {% elif order.status == 'Delivered' %}order-delivered-progress
+                                        {% elif order.status == 'Cancel' %}bg-danger{% endif %}"
+                                         style="width: {% if order.status == 'Accepted' %}20{% elif order.status == 'Packed' %}40{% elif order.status == 'On The Way' %}70{% elif order.status == 'Delivered' or order.status == 'Cancel' %}100{% else %}0{% endif %}%;">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+                {% empty %}
+                <div class="border rounded p-5 text-center">
+                    <i class="fas fa-box-open text-primary fa-3x mb-3" aria-hidden="true"></i>
+                    <h4>No orders yet</h4>
+                    <p class="text-muted mb-4">Your order history will appear here after you place an order.</p>
+                    <a href="{% url 'shop' %}" class="btn btn-primary rounded-pill px-4">
+                        Browse the shop
+                    </a>
+                </div>
+                {% endfor %}
+            </section>
+        </div>
+    </div>
+</div>
+<!-- Orders End -->
+{% endblock content %}

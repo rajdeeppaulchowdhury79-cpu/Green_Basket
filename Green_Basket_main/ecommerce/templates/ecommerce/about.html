@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container-fluid page-header py-5">
+    <h1 class="text-center text-white display-6">About Us</h1>
+    <ol class="breadcrumb justify-content-center mb-0">
+        <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+        <li class="breadcrumb-item active text-white"><a href="{% url 'about' %}">About Us</a></li>
+    </ol>
+</div>
+
+<div class="container-fluid page-content-bg py-5 about-page">
+    <div class="container py-5">
+        <div class="auto-scroll-heading">
+            <h2 class="text-primary mb-0">About Us</h2>
+        </div>
+        <div class="auto-scroll-panel" role="region" tabindex="0" aria-label="About GreenBasket">
+            <div class="auto-scroll-track">
+                <div class="auto-scroll-copy p-4 p-md-5">
+                    {% include 'ecommerce/_about_content.html' %}
+                </div>
+                <div class="auto-scroll-copy p-4 p-md-5" aria-hidden="true">
+                    {% include 'ecommerce/_about_content.html' %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    var aboutScrollPanel = document.querySelector('.auto-scroll-panel');
+    aboutScrollPanel.addEventListener('mouseleave', function () {
+        aboutScrollPanel.scrollTop = 0;
+    });
+    aboutScrollPanel.addEventListener('focusout', function (event) {
+        if (!aboutScrollPanel.contains(event.relatedTarget)) {
+            aboutScrollPanel.scrollTop = 0;
+        }
+    });
+</script>
+{% endblock content %}

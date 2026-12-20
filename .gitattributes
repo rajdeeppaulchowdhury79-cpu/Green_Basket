@@ -1,0 +1,9 @@
+﻿# Exclude vendored frontend templates/libraries from GitHub language bar
+Green_Basket_main/static/lib/** linguist-vendored
+Green_Basket_main/static/js/** linguist-vendored
+Green_Basket_main/static/css/** linguist-vendored
+*.min.js linguist-vendored
+*.min.css linguist-vendored
+
+# Keep Python files clearly counted as Python
+*.py linguist-language=Python

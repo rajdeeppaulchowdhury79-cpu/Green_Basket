@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container-fluid page-header py-5">
+    <h1 class="text-center text-white display-6">Terms and Conditions</h1>
+    <ol class="breadcrumb justify-content-center mb-0">
+        <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+        <li class="breadcrumb-item active text-white"><a href="{% url 'terms_and_conditions' %}">Terms and Conditions</a></li>
+    </ol>
+</div>
+
+<div class="container-fluid page-content-bg py-5 terms-page">
+    <div class="container py-5">
+        <div class="auto-scroll-heading">
+            <h2 class="text-primary mb-0">Terms, Privacy &amp; Return Policy</h2>
+        </div>
+        <div class="auto-scroll-panel" role="region" tabindex="0" aria-label="Terms, Privacy and Return Policy details">
+            <div class="auto-scroll-track">
+                <div class="auto-scroll-copy p-4 p-md-5">
+                    {% include 'ecommerce/_terms_policy_content.html' %}
+                </div>
+                <div class="auto-scroll-copy p-4 p-md-5" aria-hidden="true">
+                    {% include 'ecommerce/_terms_policy_content.html' %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    var termsScrollPanel = document.querySelector('.auto-scroll-panel');
+    termsScrollPanel.addEventListener('mouseleave', function () {
+        termsScrollPanel.scrollTop = 0;
+    });
+    termsScrollPanel.addEventListener('focusout', function (event) {
+        if (!termsScrollPanel.contains(event.relatedTarget)) {
+            termsScrollPanel.scrollTop = 0;
+        }
+    });
+</script>
+{% endblock content %}

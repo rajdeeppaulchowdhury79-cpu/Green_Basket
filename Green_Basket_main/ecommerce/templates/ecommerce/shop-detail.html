@@ -1,0 +1,324 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+        <!-- Single Page Header start -->
+        <div class="container-fluid page-header py-5">
+            <h1 class="text-center text-white display-6">Shop Detail</h1>
+            <ol class="breadcrumb justify-content-center mb-0">
+                <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+                <li class="breadcrumb-item"><a href="{% url 'shop' %}">Shop</a></li>
+                <li class="breadcrumb-item active text-white"><a href="{% url 'shop_detail_product' product.slug %}">Shop Detail</a></li>
+            </ol>
+        </div>
+        <!-- Single Page Header End -->
+
+
+        <!-- Single Product Start -->
+        <div class="container-fluid py-5 shop-detail-page">
+            <div class="container py-5 shop-detail-content">
+                <div class="row g-4 mb-5">
+                    {% if product %}
+                    <div class="col-lg-8 col-xl-9">
+                        <div class="row g-4">
+                            <div class="col-lg-6 shop-detail-image-column">
+                                <div class="border rounded shop-detail-product-image">
+                                    <a href="{% url 'shop_detail_product' product.slug %}">
+                                        <img src="{{ product.image.url }}" class="img-fluid rounded" alt="{{ product.name }}">
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="col-lg-6 shop-detail-product-info">
+                                <h4 class="fw-bold mb-3">{{ product.name }}</h4>
+                                <p class="mb-3">Category: {{ product.get_category_display }}</p>
+                                <h5 class="fw-bold mb-1">Rs. {{ product.price }}{% if product.min_weight %} / {{ product.min_weight|floatformat:"-2" }} {{ product.get_min_weight_unit_display }}{% endif %}</h5>
+                                {% if product.min_weight != 1 or product.min_weight_unit != 'kg' %}
+                                <p class="text-primary fw-semibold mb-3">Price per kg: Rs. {{ product.price_per_kg }}</p>
+                                {% endif %}
+                                {% if product.original_price %}
+                                <p class="text-danger text-decoration-line-through {% if product.min_weight == 1 and product.min_weight_unit == 'kg' %}mt-3{% endif %}">Rs. {{ product.original_price }}{% if product.min_weight %} / {{ product.min_weight|floatformat:"-2" }} {{ product.get_min_weight_unit_display }}{% endif %}</p>
+                                {% endif %}
+                                <div class="d-flex mb-4">
+                                    {% for star in rating_range %}
+                                    <i class="fa fa-star {% if star <= product_rating %}text-secondary{% else %}text-muted{% endif %}" aria-hidden="true"></i>
+                                    {% endfor %}
+                                    <span class="ms-2">({{ review_page.paginator.count }} reviews)</span>
+                                </div>
+                                <p class="shop-detail-description mb-4">{{ product.description }}</p>
+                                <div class="shop-detail-add-to-cart">
+                                    {% if user.is_authenticated and product_in_cart %}
+                                    <div class="input-group quantity" style="width: 100px;">
+                                        <div class="input-group-btn">
+                                            <form method="post" action="{% url 'decrease_cart_item' product.id %}">
+                                                {% csrf_token %}
+                                                <input type="hidden" name="return_url" value="{{ return_url }}">
+                                                <button type="submit" class="btn btn-sm btn-minus rounded-circle" aria-label="Decrease quantity">
+                                                    <i class="fa fa-minus" aria-hidden="true"></i>
+                                                </button>
+                                            </form>
+                                        </div>
+                                        <output class="shop-detail-quantity-value" aria-label="Quantity">{{ cart_quantity }}</output>
+                                        <div class="input-group-btn">
+                                            <form method="post" action="{% url 'increase_cart_item' product.id %}">
+                                                {% csrf_token %}
+                                                <input type="hidden" name="return_url" value="{{ return_url }}">
+                                                <button type="submit" class="btn btn-sm btn-plus rounded-circle" aria-label="Increase quantity">
+                                                    <i class="fa fa-plus" aria-hidden="true"></i>
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </div>
+                                    {% endif %}
+                                    <div class="shop-detail-product-actions">
+                                        {% if user.is_authenticated %}
+                                        {% if product_in_cart %}
+                                        <a href="{% url 'showcart' %}" class="product-action-button btn border border-secondary rounded-pill px-3 text-primary">
+                                            <i class="fa fa-shopping-bag me-2" aria-hidden="true"></i>Added to cart
+                                        </a>
+                                        {% else %}
+                                        <form method="post" action="{% url 'add_product_to_cart' product.id %}" class="shop-detail-action-form">
+                                            {% csrf_token %}
+                                            <input type="hidden" name="quantity" value="1">
+                                            <input type="hidden" name="return_url" value="{{ return_url }}">
+                                            <button type="submit" class="product-action-button btn border border-secondary rounded-pill px-3 text-primary">
+                                                <i class="fa fa-shopping-bag me-2" aria-hidden="true"></i>Add to cart
+                                            </button>
+                                        </form>
+                                        {% endif %}
+                                        {% else %}
+                                        <a href="{% url 'login' %}?next={{ detail_url|urlencode }}" class="product-action-button btn border border-secondary rounded-pill px-3 text-primary">
+                                            <i class="fa fa-shopping-bag me-2" aria-hidden="true"></i>Sign in to add to cart
+                                        </a>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-12">
+                                <nav>
+                                    <div class="nav nav-tabs mb-3">
+                                        <button class="nav-link {% if not show_reviews %}active{% endif %} border-white border-bottom-0" type="button" role="tab"
+                                            id="nav-about-tab" data-bs-toggle="tab" data-bs-target="#nav-about"
+                                            aria-controls="nav-about" aria-selected="true">Description</button>
+                                        <button class="nav-link {% if show_reviews %}active{% endif %} border-white border-bottom-0" type="button" role="tab"
+                                            id="nav-mission-tab" data-bs-toggle="tab" data-bs-target="#nav-mission"
+                                            aria-controls="nav-mission" aria-selected="false">Reviews</button>
+                                    </div>
+                                </nav>
+                                <div class="tab-content mb-5">
+                                    <div class="tab-pane {% if not show_reviews %}active show{% endif %}" id="nav-about" role="tabpanel" aria-labelledby="nav-about-tab">
+                                        <p>{{ product.description }}</p>
+                                        <div class="px-2">
+                                            <div class="row g-4">
+                                                <div class="col-12 col-lg-6">
+                                                    <div class="row align-items-center text-center justify-content-center py-2">
+                                                        <div class="col-6">
+                                                            <p class="mb-0">Minimum weight</p>
+                                                        </div>
+                                                        <div class="col-6">
+                                                            <p class="mb-0">{% if product.min_weight %}{{ product.min_weight|floatformat:"-2" }} {{ product.get_min_weight_unit_display }}{% else %}Not specified{% endif %}</p>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row text-center align-items-center justify-content-center py-2">
+                                                        <div class="col-6">
+                                                            <p class="mb-0">Country of Origin</p>
+                                                        </div>
+                                                        <div class="col-6">
+                                                            <p class="mb-0">{{ product.country_of_origin|default:"Not specified" }}</p>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row text-center align-items-center justify-content-center py-2">
+                                                        <div class="col-6">
+                                                            <p class="mb-0">Quality</p>
+                                                        </div>
+                                                        <div class="col-6">
+                                                            <p class="mb-0">{{ product.quality|default:"Not specified" }}</p>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row text-center align-items-center justify-content-center py-2">
+                                                        <div class="col-6">
+                                                            <p class="mb-0">Quality check</p>
+                                                        </div>
+                                                        <div class="col-6">
+                                                            <p class="mb-0">{{ product.quality_check|default:"Not specified" }}</p>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-12 col-lg-6">
+                                                    <form method="post" action="{{ detail_url }}?tab=reviews" class="shop-detail-review-form">
+                                                        {% csrf_token %}
+                                                        <h4 class="mb-3 fw-bold">{% if user.is_authenticated %}Leave a Review{% else %}Sign in to leave a review{% endif %}</h4>
+                                                        {% if user.is_authenticated %}
+                                                        {{ review_form.non_field_errors }}
+                                                        <div class="d-flex align-items-center gap-2 mb-2">
+                                                            <span id="review-rating-label" class="form-label mb-0">{{ review_form.rating.label }}</span>
+                                                            <div class="shop-detail-review-rating" role="radiogroup" aria-labelledby="review-rating-label">
+                                                                {% for choice in review_form.rating reversed %}
+                                                                {{ choice.tag }}
+                                                                <label for="{{ choice.id_for_label }}" aria-label="{{ choice.choice_label }}">
+                                                                    <i class="fa fa-star" aria-hidden="true"></i>
+                                                                </label>
+                                                                {% endfor %}
+                                                            </div>
+                                                        </div>
+                                                        {{ review_form.rating.errors }}
+                                                        <label class="visually-hidden" for="{{ review_form.comment.id_for_label }}">{{ review_form.comment.label }}</label>
+                                                        {{ review_form.comment }}
+                                                        {{ review_form.comment.errors }}
+                                                        <button type="submit" class="btn border border-secondary text-primary rounded-pill px-3 py-2">Post Review</button>
+                                                        {% else %}
+                                                        <a class="btn border border-secondary text-primary rounded-pill px-3 py-2" href="{% url 'login' %}?next={{ detail_url|urlencode }}">Sign in</a>
+                                                        {% endif %}
+                                                    </form>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="tab-pane {% if show_reviews %}active show{% endif %}" id="nav-mission" role="tabpanel" aria-labelledby="nav-mission-tab">
+                                        <div class="d-flex justify-content-between align-items-center mb-4">
+                                            <h4 class="mb-0">{{ review_page.paginator.count }} review{{ review_page.paginator.count|pluralize }}</h4>
+                                            <form method="get" action="{{ detail_url }}" class="shop-detail-review-sort">
+                                                <input type="hidden" name="tab" value="reviews">
+                                                <span class="me-2">Sort by</span>
+                                                <div class="dropdown d-inline-block">
+                                                    <button class="btn btn-outline-primary dropdown-toggle" type="button" id="review-sort" data-bs-toggle="dropdown" aria-expanded="false">
+                                                        {% if review_sort == 'rating' %}Highest rating{% else %}Most recent{% endif %}
+                                                    </button>
+                                                    <ul class="dropdown-menu" aria-labelledby="review-sort">
+                                                        <li><button class="dropdown-item shop-detail-review-sort-option {% if review_sort == 'recent' %}active{% endif %}" type="submit" name="sort" value="recent" {% if review_sort == 'recent' %}aria-current="true"{% endif %}>Most recent</button></li>
+                                                        <li><button class="dropdown-item shop-detail-review-sort-option {% if review_sort == 'rating' %}active{% endif %}" type="submit" name="sort" value="rating" {% if review_sort == 'rating' %}aria-current="true"{% endif %}>Highest rating</button></li>
+                                                    </ul>
+                                                </div>
+                                            </form>
+                                        </div>
+                                        {% for review in review_page %}
+                                        <article class="border-bottom py-3">
+                                            <div class="d-flex justify-content-between align-items-start">
+                                                <div>
+                                                    <h5 class="mb-1">{{ review.user.get_full_name|default:review.user.username }}</h5>
+                                                    <p class="mb-2 text-muted">{{ review.created_at|date:"M j, Y" }}</p>
+                                                </div>
+                                                <div aria-label="{{ review.rating }} out of 5 stars">
+                                                    {% for star in rating_range %}
+                                                    <i class="fa fa-star {% if star <= review.rating %}text-secondary{% else %}text-muted{% endif %}" aria-hidden="true"></i>
+                                                    {% endfor %}
+                                                </div>
+                                            </div>
+                                            {% if review.comment %}
+                                            <p class="mb-0">{{ review.comment|linebreaksbr }}</p>
+                                            {% endif %}
+                                        </article>
+                                        {% empty %}
+                                        <p>No reviews yet. Be the first to share your experience.</p>
+                                        {% endfor %}
+                                        {% if review_page.paginator.num_pages > 1 %}
+                                        <nav class="mt-4" aria-label="Review pages">
+                                            <ul class="pagination">
+                                                {% if review_page.has_previous %}
+                                                <li class="page-item"><a class="page-link" href="{{ detail_url }}?page={{ review_page.previous_page_number }}&amp;sort={{ review_sort }}&amp;tab=reviews">Previous</a></li>
+                                                {% endif %}
+                                                {% for page_number in review_page.paginator.page_range %}
+                                                <li class="page-item {% if page_number == review_page.number %}active{% endif %}"><a class="page-link" href="{{ detail_url }}?page={{ page_number }}&amp;sort={{ review_sort }}&amp;tab=reviews">{{ page_number }}</a></li>
+                                                {% endfor %}
+                                                {% if review_page.has_next %}
+                                                <li class="page-item"><a class="page-link" href="{{ detail_url }}?page={{ review_page.next_page_number }}&amp;sort={{ review_sort }}&amp;tab=reviews">Next</a></li>
+                                                {% endif %}
+                                            </ul>
+                                        </nav>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% else %}
+                    <div class="col-12"><p>No products are available to display yet.</p></div>
+                    {% endif %}
+                    <div class="col-lg-4 col-xl-3">
+                        <div class="row g-4 fruite">
+                            <div class="col-lg-12">
+                                <h4 class="mb-4">Featured products</h4>
+                                {% for product in featured_products %}
+                                <div class="shop-detail-featured-product-row d-flex align-items-center justify-content-start">
+                                    <div class="shop-detail-featured-product-image rounded">
+                                        <a href="{% url 'shop_detail_product' product.slug %}">
+                                            <img src="{{ product.image.url }}" class="img-fluid rounded" alt="{{ product.name }}">
+                                        </a>
+                                    </div>
+                                    <div class="ms-3">
+                                        <h6 class="mb-2">{{ product.name }}</h6>
+                                        <div class="d-flex mb-2">
+                                            {% for star in rating_range %}
+                                            <i class="fa fa-star {% if star <= product.rating %}text-secondary{% else %}text-muted{% endif %}" aria-hidden="true"></i>
+                                            {% endfor %}
+                                        </div>
+                                        <div class="d-flex mb-2">
+                                            <h5 class="fw-bold me-2">Rs. {{ product.price }}</h5>
+                                            {% if product.original_price %}
+                                            <h5 class="text-danger text-decoration-line-through">Rs. {{ product.original_price }}</h5>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </div>
+                                {% empty %}
+                                <p>No featured products are available.</p>
+                                {% endfor %}
+                            </div>
+                            <div class="col-lg-12">
+                                <div class="position-relative">
+                                    <img src="{% static 'img/banner-fruits.jpg' %}" class="img-fluid w-100 rounded" alt="">
+                                    <div class="position-absolute" style="top: 50%; right: 10px; transform: translateY(-50%);">
+                                        <h3 class="text-secondary fw-bold">Fresh <br> Fruits <br> Banner</h3>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="vegetables related-products-section">
+                    <div class="related-products-header">
+                        <h1 class="fw-bold mb-0">Related products</h1>
+                        <div class="related-products-nav owl-nav"></div>
+                    </div>
+                    <div class="owl-carousel vegetable-carousel justify-content-center">
+                        {% for product in related_products %}
+                        <div class="border border-primary rounded position-relative vegetables-item">
+                            <div class="vegetables-img">
+                                <a href="{% url 'shop_detail_product' product.slug %}">
+                                    <img src="{{ product.image.url }}" class="img-fluid w-100 rounded-top" alt="{{ product.name }}">
+                                </a>
+                            </div>
+                            <div class="text-white bg-primary px-3 py-1 rounded position-absolute" style="top: 10px; right: 10px;">{{ product.get_category_display }}</div>
+                            <div class="related-product-body p-4 pb-0 rounded-bottom">
+                                <h4 class="related-product-name">{{ product.name }}</h4>
+                                <p class="related-product-description">{{ product.description }}</p>
+                                <div class="related-product-actions">
+                                    <p class="text-dark fs-5 fw-bold">Rs. {{ product.price }}{% if product.min_weight %} / {{ product.min_weight|floatformat:"-2" }} {{ product.get_min_weight_unit_display }}{% endif %}</p>
+                                    <div class="related-product-buttons mb-4">
+                                    {% if user.is_authenticated %}
+                                    {% if product.id in cart_product_ids %}
+                                    <a href="{% url 'showcart' %}" class="btn border border-secondary rounded-pill px-3 py-1 text-primary"><i class="fa fa-shopping-bag me-2 text-primary"></i> Added to cart</a>
+                                    {% else %}
+                                    <form method="post" action="{% url 'add_product_to_cart' product.id %}">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="return_url" value="{{ return_url }}">
+                                        <button type="submit" class="btn border border-secondary rounded-pill px-3 py-1 text-primary"><i class="fa fa-shopping-bag me-2 text-primary"></i> Add to cart</button>
+                                    </form>
+                                    {% endif %}
+                                    {% else %}
+                                    <a href="{% url 'login' %}" class="btn border border-secondary rounded-pill px-3 py-1 text-primary"><i class="fa fa-shopping-bag me-2 text-primary"></i>Sign in to Add to cart</a>
+                                    {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {% empty %}
+                        <p>No related products are available yet.</p>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Single Product End -->
+    
+
+{% endblock content %}
