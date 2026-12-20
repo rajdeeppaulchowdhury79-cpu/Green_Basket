@@ -1,3 +1,8 @@
+## Live Demo
+**[Visit GreenBasket Live](https://green-basket-d8lk.onrender.com)**  
+*(Hosted on Render free tier — the first load may take ~50 seconds if the server is waking up from sleep.)*
+
+
 # GreenBasket
 
 Django e-commerce project with accounts, storefront, checkout/orders, Razorpay integration, and tests.
@@ -26,6 +31,3 @@ Django e-commerce project with accounts, storefront, checkout/orders, Razorpay i
    python manage.py runserver
 
 
-## Live Demo
-**[Visit GreenBasket Live](https://green-basket-d8lk.onrender.com)**  
-*(Hosted on Render free tier — the first load may take ~50 seconds if the server is waking up from sleep.)*
