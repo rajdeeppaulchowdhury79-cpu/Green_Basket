@@ -20,6 +20,18 @@
     aspect-ratio: 3 / 1;
  }
 
+@media (max-width: 991.98px) {
+    .contact-map {
+        aspect-ratio: 16 / 9;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .contact-map {
+        aspect-ratio: 4 / 3;
+    }
+}
+
  .contact-map iframe {
     position: absolute;
     inset: 0;
