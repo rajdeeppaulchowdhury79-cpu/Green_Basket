@@ -16,14 +16,24 @@
  .contact-map {
     position: relative;
     overflow: hidden;
+    width: 100%;
+    aspect-ratio: 3 / 1;
+ }
+
+ .contact-map iframe {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
  }
 
  .contact-map-loader {
     position: absolute;
-    top: 0;
-    left: 0;
+    inset: 0;
     width: 100%;
-    height: 400px;
+    height: 100%;
     z-index: 1;
     background: #fff;
     opacity: 1;
@@ -268,29 +278,100 @@ body.has-messages .page-header {
 
 @media (max-width: 399.98px) {
     .navbar {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr);
-        height: auto;
-        min-height: 100px;
-        row-gap: 0.25rem;
+        display: flex;
+        flex-wrap: nowrap;
+        align-items: center;
+        gap: 0.25rem;
+        height: 76px;
+        min-height: 0;
+        padding-right: 0.35rem;
+        padding-left: 0.35rem;
     }
 
-    .navbar .navbar-brand,
-    .navbar .navbar-actions,
-    .navbar .navbar-toggler,
-    .navbar .navbar-collapse {
-        grid-column: 1;
-    }
-
-    .navbar .navbar-actions,
     .navbar .navbar-toggler {
-        justify-self: center;
-        margin-right: 0;
+        order: 1;
+        flex-shrink: 0;
+        margin: 0;
+        padding: 0.25rem 0.4rem;
+        font-size: 0.85rem;
+    }
+
+    .navbar .navbar-brand {
+        order: 2;
+        flex-shrink: 1;
+        min-width: 0;
+        margin: 0 auto 0 0;
+    }
+
+    .navbar .navbar-brand h1 {
+        order: 2;
+            flex-shrink: 1;
+            min-width: 0;
+            margin: 0 auto 0 0;
+            transform: translate(3px)
+    }
+
+    .navbar .navbar-actions {
+        order: 3;
+        flex-shrink: 0;
+        gap: 0.3rem;
         margin-left: 0;
     }
 
-    .navbar .navbar-toggler {
-        width: max-content;
+    .navbar .navbar-actions .btn-search {
+        width: 30px;
+        height: 30px;
+        font-size: 0.75rem;
+    }
+
+    .navbar .navbar-actions > a i,
+    .navbar .navbar-actions .dropdown > a i {
+        font-size: 1.15rem;
+    }
+
+    .navbar .navbar-actions > a span {
+        top: -4px !important;
+        left: 10px !important;
+        height: 16px !important;
+        min-width: 16px !important;
+        font-size: 0.65rem;
+    }
+
+    .navbar .navbar-collapse {
+        order: 4;
+        position: fixed;
+        top: 76px;
+        left: 0.5rem;
+        right: 0.5rem;
+        width: auto;
+        margin-top: 0;
+    }
+    .hero-header .position-relative.mx-auto,
+    .hero-header form.position-relative,
+    .hero-header .input-group {
+        position: relative !important;
+    }
+
+    .hero-header input[type="search"],
+    .hero-header input[type="text"],
+    .hero-header .form-control {
+        width: 100% !important;
+        padding-right: 5.5rem !important;
+        font-size: 0.85rem !important;
+    }
+
+    .hero-header .form-control::placeholder {
+        font-size: 0.78rem;
+    }
+
+    .hero-header form.position-relative > .btn[type="submit"] {
+        position: absolute !important;
+        top: 0 !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        left: auto !important;
+        margin: 0 !important;
+        transform: none !important;
     }
 }
 
@@ -1759,4 +1840,36 @@ body.has-messages .page-header {
     align-self: flex-end;
     background: var(--bs-primary);
     color: var(--bs-white);
+}
+.fruite-item .product-actions .btn,
+.fruite-item .product-action-button,
+.fruite-item .add-to-cart-form .btn {
+    position: static !important;
+    transform: none !important;
+    background-image: none !important;
+}
+
+@media (max-width: 575.98px) {
+    #fruitform,
+    #fruitform .row,
+    #fruitform .row > *,
+    .fruite,
+    .fruite .container,
+    .fruite .container-fluid {
+        max-width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    .fruite-item .product-actions {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.5rem;
+    }
+
+    .fruite-item .product-action-button,
+    .fruite-item .add-to-cart-form,
+    .fruite-item .add-to-cart-form .product-action-button {
+        width: 100%;
+    }
 }
